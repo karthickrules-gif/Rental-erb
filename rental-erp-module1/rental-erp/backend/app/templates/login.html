@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental ERP — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+<div class="rig">
+
+  <!-- Left panel: brand + fleet gauge signature -->
+  <section class="rig__brand">
+    <div class="rig__brand-top">
+      <div class="mark">
+        <span class="mark__bracket">[</span>FLEET<span class="mark__bracket">]</span>
+      </div>
+      <p class="rig__tag">Rental Intelligence &amp; Contract Management</p>
+    </div>
+
+    <div class="gauge" aria-hidden="true">
+      <div class="gauge__row" style="--d:0s">
+        <span class="gauge__label">Fleet utilization</span>
+        <div class="gauge__track"><div class="gauge__fill" style="--v:78%"></div></div>
+        <span class="gauge__value">78%</span>
+      </div>
+      <div class="gauge__row" style="--d:.15s">
+        <span class="gauge__label">Contracts active</span>
+        <div class="gauge__track"><div class="gauge__fill" style="--v:64%"></div></div>
+        <span class="gauge__value">312</span>
+      </div>
+      <div class="gauge__row" style="--d:.3s">
+        <span class="gauge__label">Renewals due 30d</span>
+        <div class="gauge__track"><div class="gauge__fill gauge__fill--amber" style="--v:41%"></div></div>
+        <span class="gauge__value">27</span>
+      </div>
+      <div class="gauge__row" style="--d:.45s">
+        <span class="gauge__label">Service due</span>
+        <div class="gauge__track"><div class="gauge__fill gauge__fill--amber" style="--v:23%"></div></div>
+        <span class="gauge__value">9</span>
+      </div>
+    </div>
+
+    <p class="rig__foot">Forklifts &middot; Reach trucks &middot; Stackers &middot; Tow tractors &middot; Golf carts &middot; Scissor lifts &middot; Boom lifts</p>
+  </section>
+
+  <!-- Right panel: login form -->
+  <section class="rig__form">
+    <div class="panel">
+      <h1 class="panel__title">Sign in</h1>
+      <p class="panel__sub">Enter your work credentials to reach your dashboard.</p>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span class="field__label">Email or employee code</span>
+          <input class="field__input" type="text" id="identifier" name="identifier"
+                 placeholder="you@company.com" autocomplete="username" required>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Password</span>
+          <div class="field__pw">
+            <input class="field__input" type="password" id="password" name="password"
+                   placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="field__toggle" id="pwToggle" aria-label="Show password">SHOW</button>
+          </div>
+        </label>
+
+        <div class="field__row">
+          <label class="check">
+            <input type="checkbox" id="remember">
+            <span>Keep me signed in</span>
+          </label>
+          <a href="#" class="link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">
+          <span class="btn__label">Sign in</span>
+          <span class="btn__gauge"></span>
+        </button>
+
+        <p class="alert" id="alertBox" role="alert" hidden></p>
+      </form>
+
+      <div class="panel__roles">
+        <span class="panel__roles-label">Access levels on this system</span>
+        <div class="chips">
+          <span class="chip">Admin</span>
+          <span class="chip">Sales</span>
+          <span class="chip">Service</span>
+          <span class="chip">Accounts</span>
+          <span class="chip">Management</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

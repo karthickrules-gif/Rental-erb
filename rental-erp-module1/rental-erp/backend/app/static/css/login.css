@@ -1,0 +1,292 @@
+/* =========================================================
+   RENTAL ERP — DESIGN TOKENS
+   Palette rationale: this is fleet/industrial software, not
+   generic SaaS. Base is a cool graphite (never pure black),
+   accent is a hazard-tape amber pulled from equipment signage,
+   secondary is a steel/gauge blue. Display face is a condensed
+   industrial sans (Oswald) evoking machine placards; body copy
+   uses Inter for legibility; JetBrains Mono renders codes/values.
+   ========================================================= */
+:root{
+  --graphite-950:#0D1015;
+  --graphite-900:#12161C;
+  --graphite-800:#1B212B;
+  --graphite-700:#252C38;
+  --graphite-600:#333B49;
+  --steel-400:#4A90A4;
+  --steel-300:#6FB3C6;
+  --amber-500:#F2A73B;
+  --amber-400:#F7BE66;
+  --amber-900:#3A2708;
+  --text-primary:#E8ECEF;
+  --text-secondary:#8B96A5;
+  --text-dim:#5B6472;
+  --success:#3FAE73;
+  --danger:#E15554;
+  --font-display:'Oswald', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+  --radius:6px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;}
+body{
+  font-family:var(--font-body);
+  background:var(--graphite-950);
+  color:var(--text-primary);
+  -webkit-font-smoothing:antialiased;
+}
+
+.rig{
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  min-height:100vh;
+}
+
+/* ---------- LEFT: brand / signature gauge panel ---------- */
+.rig__brand{
+  position:relative;
+  background:
+    linear-gradient(180deg, var(--graphite-900) 0%, var(--graphite-950) 100%);
+  border-right:1px solid var(--graphite-700);
+  padding:3.5rem 3.25rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.rig__brand::before{
+  /* hazard-stripe corner accent — the one deliberate ornament */
+  content:"";
+  position:absolute;
+  top:-60px; right:-60px;
+  width:220px; height:220px;
+  background:repeating-linear-gradient(
+    45deg,
+    var(--amber-500) 0 14px,
+    transparent 14px 28px
+  );
+  opacity:.10;
+  border-radius:50%;
+}
+
+.mark{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:2rem;
+  letter-spacing:.06em;
+  color:var(--text-primary);
+}
+.mark__bracket{color:var(--amber-500);}
+
+.rig__tag{
+  margin:.6rem 0 0;
+  color:var(--text-secondary);
+  font-size:.92rem;
+  max-width:26ch;
+}
+
+.gauge{display:flex; flex-direction:column; gap:1.15rem; margin:2rem 0;}
+.gauge__row{
+  display:grid;
+  grid-template-columns:9.5rem 1fr 3rem;
+  align-items:center;
+  gap:.85rem;
+  opacity:0;
+  animation:rise .6s ease forwards;
+  animation-delay:var(--d);
+}
+@keyframes rise{
+  from{opacity:0; transform:translateY(6px);}
+  to{opacity:1; transform:translateY(0);}
+}
+.gauge__label{
+  font-size:.78rem;
+  color:var(--text-secondary);
+  letter-spacing:.02em;
+}
+.gauge__track{
+  height:6px;
+  border-radius:3px;
+  background:var(--graphite-700);
+  overflow:hidden;
+}
+.gauge__fill{
+  height:100%;
+  width:0;
+  border-radius:3px;
+  background:var(--steel-400);
+  animation:fill 1.1s .4s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.gauge__fill--amber{background:var(--amber-500);}
+@keyframes fill{ to{ width:var(--v); } }
+.gauge__value{
+  font-family:var(--font-mono);
+  font-size:.8rem;
+  text-align:right;
+  color:var(--text-primary);
+}
+
+.rig__foot{
+  font-size:.78rem;
+  color:var(--text-dim);
+  border-top:1px solid var(--graphite-700);
+  padding-top:1.1rem;
+  margin:0;
+  letter-spacing:.01em;
+}
+
+/* ---------- RIGHT: login form ---------- */
+.rig__form{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2.5rem;
+  background:var(--graphite-900);
+}
+
+.panel{width:100%; max-width:380px;}
+
+.panel__title{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.7rem;
+  margin:0 0 .35rem;
+  letter-spacing:.01em;
+}
+.panel__sub{
+  margin:0 0 1.75rem;
+  color:var(--text-secondary);
+  font-size:.9rem;
+}
+
+.field{display:block; margin-bottom:1.15rem;}
+.field__label{
+  display:block;
+  font-size:.78rem;
+  color:var(--text-secondary);
+  margin-bottom:.4rem;
+  letter-spacing:.01em;
+}
+.field__input{
+  width:100%;
+  background:var(--graphite-800);
+  border:1px solid var(--graphite-600);
+  color:var(--text-primary);
+  font-family:var(--font-body);
+  font-size:.95rem;
+  padding:.72rem .85rem;
+  border-radius:var(--radius);
+  outline:none;
+  transition:border-color .15s ease, background .15s ease;
+}
+.field__input::placeholder{color:var(--text-dim);}
+.field__input:focus{
+  border-color:var(--amber-500);
+  background:var(--graphite-700);
+}
+
+.field__pw{position:relative;}
+.field__pw .field__input{padding-right:3.6rem;}
+.field__toggle{
+  position:absolute;
+  right:.6rem; top:50%; transform:translateY(-50%);
+  background:none; border:none;
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.05em;
+  color:var(--steel-300);
+  cursor:pointer;
+  padding:.3rem .4rem;
+}
+.field__toggle:hover{color:var(--amber-400);}
+
+.field__row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:1.1rem 0 1.5rem;
+  font-size:.85rem;
+}
+.check{
+  display:flex; align-items:center; gap:.5rem;
+  color:var(--text-secondary);
+  cursor:pointer;
+}
+.check input{accent-color:var(--amber-500);}
+.link{color:var(--steel-300); text-decoration:none;}
+.link:hover{color:var(--amber-400);}
+
+.btn{
+  position:relative;
+  width:100%;
+  border:none;
+  border-radius:var(--radius);
+  background:var(--amber-500);
+  color:var(--graphite-950);
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1rem;
+  letter-spacing:.03em;
+  padding:.85rem 1rem;
+  cursor:pointer;
+  overflow:hidden;
+  transition:background .15s ease, transform .1s ease;
+}
+.btn:hover{background:var(--amber-400);}
+.btn:active{transform:scale(.99);}
+.btn:disabled{opacity:.7; cursor:progress;}
+.btn__label{position:relative; z-index:1;}
+.btn__gauge{
+  position:absolute; left:0; top:0; bottom:0;
+  width:0%;
+  background:rgba(13,16,21,.18);
+  transition:width .25s ease;
+}
+.btn.is-loading .btn__gauge{width:100%; transition:width 1.4s cubic-bezier(.3,.6,.3,1);}
+
+.alert{
+  margin:1rem 0 0;
+  padding:.65rem .8rem;
+  border-radius:var(--radius);
+  background:rgba(225,85,84,.12);
+  border:1px solid rgba(225,85,84,.35);
+  color:#F3A6A5;
+  font-size:.85rem;
+}
+.alert.is-success{
+  background:rgba(63,174,115,.12);
+  border-color:rgba(63,174,115,.35);
+  color:#8FDBB4;
+}
+
+.panel__roles{
+  margin-top:2.25rem;
+  padding-top:1.25rem;
+  border-top:1px solid var(--graphite-700);
+}
+.panel__roles-label{
+  display:block;
+  font-size:.72rem;
+  color:var(--text-dim);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  margin-bottom:.6rem;
+}
+.chips{display:flex; flex-wrap:wrap; gap:.5rem;}
+.chip{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  padding:.32rem .6rem;
+  border-radius:3px;
+  background:var(--graphite-800);
+  border:1px solid var(--graphite-600);
+  color:var(--text-secondary);
+}
+
+@media (max-width: 860px){
+  .rig{grid-template-columns:1fr;}
+  .rig__brand{padding:2.25rem; border-right:none; border-bottom:1px solid var(--graphite-700);}
+  .gauge{display:none;}
+}
